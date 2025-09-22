@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const TypingArea = ({ mode, testLength, wordsList, startTest, endTest, testStarted, punctuation, numbers, sounds, useAPI }) => {
+const TypingArea = ({ mode, testLength, wordsList, startTest, endTest, testStarted, testEnded, punctuation, numbers, sounds, useAPI }) => {
   const [testContent, setTestContent] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [inputValue, setInputValue] = useState('');
@@ -73,9 +73,6 @@ const TypingArea = ({ mode, testLength, wordsList, startTest, endTest, testStart
       for (let i = 0; i < testLength; i++) {
         const quote = await fetchRandomQuote();
         let processed = quote;
-        if (mode === 'grok') {
-          processed = `Grok this: ${quote}`;
-        }
         if (punctuation) processed += '.';
         if (numbers) processed += ` ${Math.floor(Math.random() * 100)}`;
         content.push(processed);

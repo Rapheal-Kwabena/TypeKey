@@ -63,7 +63,7 @@ const ChatBot = ({ apiKey, onClose }) => {
   return (
     <div className="chat-container">
       <div className="chat-header">
-        <h3>Word Helper Bot (DeepSeek R1)</h3>
+        <h3>TypeKey Ai</h3>
         <button onClick={onClose}>×</button>
         <button onClick={clearChat}>Clear</button>
       </div>

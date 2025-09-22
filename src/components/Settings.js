@@ -15,7 +15,7 @@ const Settings = ({
         <option value="words">Words</option>
         <option value="time">Time</option>
         <option value="quotes">Quotes</option>
-        <option value="grok">Grok Mode</option>
+        
       </select>
       <input
         type="number"
@@ -34,7 +34,7 @@ const Settings = ({
       <select value={theme} onChange={e => setTheme(e.target.value)}>
         <option value="dark">Dark</option>
         <option value="light">Light</option>
-        <option value="grok">Grok</option>
+        
       </select>
       <label>
         Sounds

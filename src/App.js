@@ -4,6 +4,7 @@ import Stats from './components/Stats';
 import Settings from './components/Settings';
 import ResultsModal from './components/ResultsModal';
 import ChatBot from './components/ChatBot';
+import typeKeyLogo from '../images/typekey logo.png';
 
 const commonWords = [
   'the', 'of', 'and', 'a', 'to', 'in', 'is', 'you', 'that', 'it', 'he', 'was', 'for', 'on', 'are', 'as', 'with', 'his', 'they', 'I',
@@ -12,10 +13,6 @@ const commonWords = [
   'some', 'her', 'would', 'make', 'like', 'him', 'into', 'time', 'has', 'look', 'two', 'more', 'write', 'go', 'see', 'number', 'no', 'way', 'could', 'people'
 ];
 
-const grokWords = [
-  'grok', 'xai', 'neuralink', 'tesla', 'mars', 'space', 'ai', 'robot', 'future', 'universe', 'truth', 'curious', 'explore', 'innovate', 'build',
-  'engine', 'rocket', 'starship', 'cybertruck', 'autopilot', 'dojo', 'optimus', 'quantum', 'physics', 'simulation', 'meme', 'tweet', 'post', 'like', 'reply'
-];
 
 function App() {
   const [mode, setMode] = useState('words');
@@ -55,7 +52,7 @@ function App() {
   };
 
   const getWordsList = () => {
-    let list = mode === 'grok' ? grokWords : commonWords;
+    let list = commonWords;
     if (punctuation) list = list.map(w => Math.random() > 0.7 ? w + '.' : w);
     if (numbers) list = list.map(w => Math.random() > 0.8 ? w + Math.floor(Math.random() * 10) : w);
     return list;
@@ -80,6 +77,7 @@ function App() {
         startTest={startTest}
         endTest={endTest}
         testStarted={testStarted}
+        testEnded={testEnded}
         punctuation={punctuation}
         numbers={numbers}
         sounds={sounds}
